@@ -9,8 +9,8 @@ on:
 
 jobs:
   generate_code:
-    if: contains(github.event.issue.labels.*.name, 'autocoder-bot')
     runs-on: ubuntu-latest
+    if: ${{ contains(github.event.issue.labels.*.name, 'autocoder-bot') }}
     permissions:
       contents: read
       issues: read
