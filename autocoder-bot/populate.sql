@@ -1,0 +1,22 @@
+-- Populate language_word table with 20 languages and their longest words
+INSERT INTO language_word (language, word) VALUES
+('Mandarin', 'zhongguohuayuPingjiaoshi'),
+('Spanish', 'electroencefalografista'),
+('English', 'pseudopseudohypoparathyroidism'),
+('Hindi', 'विरुपाक्षध्वनि'),
+('Arabic', 'فستق_قهوة_الشرق'),
+('Bengali', 'অত্যন্তবৃহৎশব্দসমষ্টি'),
+('Portuguese', 'anticonstitucionalissimamente'),
+('Russian', 'превысокомногорассмотрительствующий'),
+('Japanese', 'おはようございます'),
+('Punjabi', 'ਬਹੁਤਲੰਬੀਸ਼ਬਦਮਾਲਾ'),
+('German', 'Donaudampfschifffahrtsgesellschaftskapitän'),
+('Javanese', 'kekancantriwilayakancan'),
+('Wu Chinese', '宁波宁波宁宁宁宁'),
+('Malay', 'terpenyaringkekebalan'),
+('Telugu', 'అనంతరూపాంతరంగి'),
+('Vietnamese', 'nghiêngnghĩađượcphép'),
+('Korean', '청와대총리보좌관'),
+('Tamil', 'வெளிப்படுத்தல்நுட்பவியல்'),
+('Turkish', 'muvaffakiyetsizleştiricileştiriveremeyebileceklerimizdenmişsinizcesine'),
+('French', 'anticonstitutionnellement');
