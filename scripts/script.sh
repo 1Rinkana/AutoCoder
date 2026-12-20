@@ -18,7 +18,7 @@ fetch_issue_details() {
          "https://api.github.com/repos/$REPOSITORY/issues/$ISSUE_NUMBER"
 }
 
-# Function to send prompt to the ChatGPT model (OpenAI API)
+# Function to send prompt to the ChatGPT model (OpenAI API) 
 send_prompt_to_chatgpt() {
 curl -s -X POST "https://api.groq.com/openai/v1/chat/completions" \
     -H "Authorization: Bearer $OPENAI_API_KEY" \
