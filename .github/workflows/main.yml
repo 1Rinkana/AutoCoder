@@ -5,12 +5,11 @@ on:
       - opened
       - closed
       - reopened
+      - labeled
 jobs:
   access_issue_info:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
       - name: Print Issue Information
         env:
           ISSUE_NUMBER: ${{ github.event.issue.number }}
@@ -24,3 +23,34 @@ jobs:
             echo "Issue Body: ${ISSUE_BODY}"
             echo "Issue Assignees: ${ISSUE_ASSIGNEES}"
             echo "Issue Labels: ${ISSUE_LABELS}"
+            
+  generate_code:
+    if: contains(github.event.issue.labels.*.name, 'autocoder-bot')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Make script executable
+        run: chmod +x .scripts/script.sh
+        
+      - name: Generate Code with ChatGPT
+        id: generate_code
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPOSITORY: ${{ github.repository }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: .scripts/script.sh "${{ env.GITHUB_TOKEN }}""${{ env.REPOSITORY }}" "${{ env.ISSUE_NUMBER }}" "${{ env.OPENAI_API_KEY }}" 
+
+      - name: Upload Artifact
+        uses: action/download-artifact@v4
+        with:
+          name: autocoder-artifact
+          path: autocoder-artifact
+          
+      - name: Display Generated Code using the ls command
+        run: ls -R autocoder-artifact
