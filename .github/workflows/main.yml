@@ -4,7 +4,6 @@ on:
   issues:
     types:
       - opened
-      - closed
       - reopened
       - labeled
 
@@ -27,7 +26,7 @@ jobs:
             echo "Issue Labels: ${ISSUE_LABELS}"
 
   generate_code:
-    if: contains(github.event.issue.labels.*.name, 'autocoder-bot') && github.event.action != 'closed'
+    if: contains(github.event.issue.labels.*.name, 'autocoder-bot')
     runs-on: ubuntu-latest
     permissions:
       contents: read
