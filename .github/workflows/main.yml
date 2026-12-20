@@ -7,28 +7,15 @@ on:
       - reopened
       - labeled
 
+permissions:
+  contents: read
+  issues: read
+
 jobs:
   generate_code:
     runs-on: ubuntu-latest
     if: contains(github.event.issue.labels.*.name, 'autocoder-bot')
-    permissions:
-      contents: read
-      issues: read
     steps:
-      - name: Print Issue Information
-        env:
-          ISSUE_NUMBER: ${{ github.event.issue.number }}
-          ISSUE_TITLE: ${{ github.event.issue.title }}
-          ISSUE_BODY: ${{ github.event.issue.body }}
-          ISSUE_ASSIGNEES: ${{ join(github.event.issue.assignees.*.login, ', ') }}
-          ISSUE_LABELS: ${{ join(github.event.issue.labels.*.name, ', ') }}
-        run: |
-            echo "Issue Number: ${ISSUE_NUMBER}"
-            echo "Issue Title: ${ISSUE_TITLE}"
-            echo "Issue Body: ${ISSUE_BODY}"
-            echo "Issue Assignees: ${ISSUE_ASSIGNEES}"
-            echo "Issue Labels: ${ISSUE_LABELS}"
-
       - name: Checkout repository
         uses: actions/checkout@v4
 
@@ -42,7 +29,7 @@ jobs:
           REPOSITORY: ${{ github.repository }}
           ISSUE_NUMBER: ${{ github.event.issue.number }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
-        run: ./scripts/script.sh "${{ env.GITHUB_TOKEN }}" "${{ env.REPOSITORY }}" "${{ env.ISSUE_NUMBER }}" "${{ env.OPENAI_API_KEY }}"
+        run: ./scripts/script.sh ${{ env.GITHUB_TOKEN }} ${{ env.REPOSITORY }} ${{ env.ISSUE_NUMBER }} ${{ env.OPENAI_API_KEY }}
 
       - name: Upload Artifact
         uses: actions/upload-artifact@v4
