@@ -52,6 +52,7 @@ jobs:
           base: "main"
           labels: "autocoder-bot"
           add-paths: autocoder-bot/**
+          title: "AutoCoder: generated code for issue #${{ github.event.issue.number }}"
 
       - name: Download Artifact
         uses: actions/download-artifact@v4
