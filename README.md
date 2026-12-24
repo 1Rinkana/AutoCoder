@@ -1,2 +1,52 @@
 # AutoCoder
-AutoCoder is a reusable GitHub Action that turns GitHub issues into code. When an issue is labeled with autocoder-bot, a workflow starts automatically. A Bash script fetches the issue description through the GitHub REST API, sends it as a prompt to a large language model through an OpenAI-compatible API, and asks for a JSON object that maps file paths to code. The script parses this response with jq and writes each file into the autocoder-bot/ directory. The workflow then uploads the generated files as an artifact, commits them as autocoder-bot and opens a pull request on the branch autocoder-branch-<issue number>, so a human can review the code before it is merged. Finally, I packaged all steps into a composite action with configurable inputs such as the token, issue number, script path and label, so other repositories can reuse it. The project taught me GitHub Actions, Bash scripting, REST APIs and secure secret handling.
+
+(Hier deine 150-Wörter-Beschreibung)
+
+## Usage
+
+Create a workflow file `.github/workflows/main.yml` in your repository:
+
+```yaml
+name: AutoCoder
+
+on:
+  issues:
+    types: [opened, reopened, labeled]
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: read
+
+jobs:
+  generate_code:
+    runs-on: ubuntu-latest
+    if: contains(github.event.issue.labels.*.name, 'autocoder-bot')
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run AutoCoder
+        uses: 1Rinkana/REPONAME@v1
+        with:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPOSITORY: ${{ github.repository }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+```
+
+## Inputs
+
+| Input | Required | Default | Description |
+|---|---|---|---|
+| GITHUB_TOKEN | yes | | Token for the GitHub API and for creating pull requests |
+| REPOSITORY | yes | | Repository in the format owner/repo |
+| ISSUE_NUMBER | yes | | Number of the issue that triggered the action |
+| OPENAI_API_KEY | yes | | API key for the language model |
+| SCRIPT_PATH | no | scripts/script.sh | Path to the script that generates the code |
+| LABEL | no | autocoder-bot | Label that triggers the action |
+
+## Requirements
+
+- Add your API key as the repository secret `OPENAI_API_KEY`.
+- Enable "Allow GitHub Actions to create and approve pull requests" under Settings → Actions → General.
