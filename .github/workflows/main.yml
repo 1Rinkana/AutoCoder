@@ -17,9 +17,6 @@ jobs:
     runs-on: ubuntu-latest
     if: contains(github.event.issue.labels.*.name, 'autocoder-bot')
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-      
       - name: Run AutoCoder action
         uses: ./
         with:
