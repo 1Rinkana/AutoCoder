@@ -27,7 +27,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Run AutoCoder
-        uses: 1Rinkana/REPONAME@v1
+        uses: 1Rinkana/REPONAME@v1.0.0
         with:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           REPOSITORY: ${{ github.repository }}
