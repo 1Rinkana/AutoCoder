@@ -1,0 +1,16 @@
+version: '3.8'
+services:
+  db:
+    build: .
+    container_name: longest_word_db
+    ports:
+      - "7575:5432"
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: longest_word
+      POSTGRES_USER: word
+      POSTGRES_PASSWORD: language
+    volumes:
+      - db_data:/var/lib/postgresql/data
+volumes:
+  db_data:
