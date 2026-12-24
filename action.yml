@@ -54,15 +54,11 @@ runs:
         name: autocoder-artifact
         path: autocoder-bot/
         
-    - name: Configure Git credentials
+    - name: Commit generated code
       run: |
-        git config --local user.name "autocoder-bot"
         git config --local user.email "actions@github.com"
-      shell: bash
-
-    - name: Commit generated files
-      run: |
-        git add autocoder-bot/
+        git config --local user.name "autocoder-bot"
+        git add .
         git commit -m "Add code generated for issue #${{ inputs.ISSUE_NUMBER }}"
       shell: bash
 
